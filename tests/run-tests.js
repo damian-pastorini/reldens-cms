@@ -15,6 +15,7 @@ const { EntityAccessManagerTest } = require('./unit/test-entity-access-manager')
 const { SearchTest } = require('./unit/test-search');
 const { AdminFiltersManagerTest } = require('./unit/test-admin-filters-manager');
 const { FrontendRoutesTest } = require('./unit/test-frontend-routes');
+const { DynamicFormRendererTest } = require('./unit/test-dynamic-form-renderer');
 
 class RunTests
 {
@@ -33,7 +34,8 @@ class RunTests
             EntityAccessManagerTest,
             SearchTest,
             AdminFiltersManagerTest,
-            FrontendRoutesTest
+            FrontendRoutesTest,
+            DynamicFormRendererTest
         ];
     }
 
