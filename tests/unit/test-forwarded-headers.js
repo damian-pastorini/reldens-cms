@@ -25,6 +25,7 @@ class ForwardedHeadersTest
         this.forwardedHostname = 'public.example.com';
         this.forwardedPublicUrl = 'https://public.example.com';
         this.customPublicUrl = 'https://custom.example.com';
+        this.defaultPublicUrl = 'https://default.example.com';
         this.spoofedHeaders = {'X-Forwarded-Host': this.forwardedHostname, 'X-Public-URL': this.customPublicUrl};
     }
 
@@ -33,8 +34,34 @@ class ForwardedHeadersTest
         this.runner.suite('ForwardedHeaders');
         await this.testUntrustedClientHeaders();
         await this.testTrustedProxyHeaders();
+        await this.testMappedPublicUrl();
         await this.testFormSubmissionHeaders();
         return this.runner.getResults();
+    }
+
+    buildPublicUrl(domainPublicUrlMapping, defaultPublicUrl)
+    {
+        return new SystemVariablesProvider({domainPublicUrlMapping, defaultPublicUrl}).buildCurrentRequestData(
+            {protocol: 'https', get: (header) => 'host' === header ? this.siteHostname : ''},
+            this.siteHostname
+        ).publicUrl;
+    }
+
+    async testMappedPublicUrl()
+    {
+        this.runner.group('public URL mapped to the request origin');
+        await this.runner.test('should keep the mapped public URL when it is the request origin', async () => {
+            assert.strictEqual(
+                this.buildPublicUrl({[this.siteHostname]: 'https://'+this.siteHostname}, this.defaultPublicUrl),
+                'https://'+this.siteHostname
+            );
+        });
+        await this.runner.test('should use the default public URL when the domain has no mapping', async () => {
+            assert.strictEqual(this.buildPublicUrl({}, this.defaultPublicUrl), this.defaultPublicUrl);
+        });
+        await this.runner.test('should use the request origin without mapping and without a default public URL', async () => {
+            assert.strictEqual(this.buildPublicUrl({}, ''), 'https://'+this.siteHostname);
+        });
     }
 
     async testFormSubmissionHeaders()

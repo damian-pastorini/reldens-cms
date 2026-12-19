@@ -147,7 +147,7 @@ Static registry of the `@reldens/storage` drivers, built on the `@reldens/server
 ## SystemVariablesProvider Class
 
 - `buildSystemVariables(req, route, domain)` - Create system variables for templates
-- `buildCurrentRequestData(req, domain)` - Build request context, the X-Public-URL header and the X-Forwarded-Host public URL mapping are only used for requests from a trusted proxy
+- `buildCurrentRequestData(req, domain)` - Build request context, the X-Public-URL header and the X-Forwarded-Host public URL mapping are only used for requests from a trusted proxy; the `publicUrl` is the X-Public-URL header, else the `domainPublicUrlMapping` entry of the domain (kept even when it equals the request origin), else `defaultPublicUrl`, else the request origin
 - `isTrustedProxyRequest(req)` - Check the request peer with the Express `trust proxy fn`, false when the request has no app or socket
 - `buildCurrentRouteData(route)` - Build route context
 - `buildCurrentDomainData(domain)` - Build domain context
