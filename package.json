@@ -1,7 +1,7 @@
 {
     "name": "@reldens/cms",
     "scope": "@reldens",
-    "version": "0.119.0",
+    "version": "0.120.0",
     "description": "Reldens - CMS",
     "author": "Damian A. Pastorini",
     "license": "MIT",
@@ -37,8 +37,8 @@
         "test:coverage": "node --test --experimental-test-coverage tests/run-tests.js"
     },
     "dependencies": {
-        "@reldens/server-utils": "^0.70.0",
-        "@reldens/storage": "^0.135.0",
+        "@reldens/server-utils": "^0.71.0",
+        "@reldens/storage": "^0.136.0",
         "@reldens/utils": "^0.67.0",
         "mustache": "4.2.0"
     }

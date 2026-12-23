@@ -16,6 +16,7 @@ const { SearchTest } = require('./unit/test-search');
 const { AdminFiltersManagerTest } = require('./unit/test-admin-filters-manager');
 const { FrontendRoutesTest } = require('./unit/test-frontend-routes');
 const { DynamicFormRendererTest } = require('./unit/test-dynamic-form-renderer');
+const { DatabasePublicKeyOptionsTest } = require('./unit/test-database-public-key-options');
 
 class RunTests
 {
@@ -35,7 +36,8 @@ class RunTests
             SearchTest,
             AdminFiltersManagerTest,
             FrontendRoutesTest,
-            DynamicFormRendererTest
+            DynamicFormRendererTest,
+            DatabasePublicKeyOptionsTest
         ];
     }
 
