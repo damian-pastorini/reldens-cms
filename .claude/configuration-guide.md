@@ -23,6 +23,13 @@ RELDENS_DOMAIN_MAPPING={"dev.example.com":"development"}
 RELDENS_SITE_KEY_MAPPING={"example.com":"main"}
 ```
 
+**MySQL login without TLS:** `mysql2` refuses the `caching_sha2_password` and `sha256_password` logins that need the server RSA public key (`PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED`) unless one of these optional variables is set. Both are off by default, and the installer keeps them in the `.env` file it creates:
+
+- `RELDENS_DB_SERVER_PUBLIC_KEY` - The MySQL server public key in PEM format, between double quotes. This is the safe option, the password can only be read by that server.
+- `RELDENS_DB_ALLOW_PUBLIC_KEY_RETRIEVAL=1` - Requests the public key from the server. Use it only when the network between the CMS and MySQL is trusted (for example `localhost`), anyone on that network path could send their own key and read the password.
+
+They apply to the `knex`, `kysely`, `drizzle` and `objection-js` storage drivers.
+
 ## Template Reloading Configuration
 
 Configure template reloading for development environments:
