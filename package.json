@@ -38,7 +38,7 @@
     },
     "dependencies": {
         "@reldens/server-utils": "^0.71.0",
-        "@reldens/storage": "^0.137.0",
+        "@reldens/storage": "^0.138.0",
         "@reldens/utils": "^0.68.0",
         "mustache": "4.2.0"
     }
